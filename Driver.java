@@ -1,8 +1,13 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
 public class Driver{ 
 	public static void main(String[] args) {
-    	Deck deck = new Deck();
-    	Play play = new Play(deck.getDeck());
+    	Play play = new Play();
+    	play.nextRound();
 
-    	play.playRound();
-    }
+    	
+    } 
 }
+
+ 
