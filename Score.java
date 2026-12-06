@@ -13,7 +13,7 @@ public class Score{
 		this.selectedHand = selectedHand;
 		if(checkIfPairs()){
 			if(checkIfPairs()){
-				return (pickedCard.get(0).getValue()+pickedCard.get(1).getValue()+pickedCard.get(2).getValue()+pickedCard.get(3).getValue()+20)*2;
+				return (pickedCard.get(0).getValue()+pickedCard.get(1).getValue()+20)*2;
 			}
 			return (pickedCard.get(0).getValue()+pickedCard.get(1).getValue()+10)*2;
 		}
