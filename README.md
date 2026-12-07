@@ -1,5 +1,6 @@
 # cardgame
-<img width="1280" height="800" alt="Screen Shot 2026-11-29 at 6 52 35 PM" src="https://github.com/user-attachments/assets/4c31c437-058c-420b-9ee8-634ea327b09c" />
+<img width="1280" height="800" alt="Screen Shot 2026-12-06 at 8 07 46 PM" src="https://github.com/user-attachments/assets/4f7a6290-f2d5-4c59-ab87-db09fc878172" />
+
 
 ## Why I made it
 - I was bored and I wanted something easy to do
