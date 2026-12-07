@@ -23,4 +23,10 @@
 ## Demo
 - here is the demo link https://altecs.itch.io/terminal-card-game
 
+## Stuff I'm going to add;
+- I'm going to add a shop to buy more cards
+- Bonuses
+- Maybe jokers like in bolatro(This is already basically bolatro
+- cover image for the game
+
 
