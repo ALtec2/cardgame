@@ -19,11 +19,15 @@ public class Deck {
     		randomPick = (int)(Math.random()*deck.size()-1);
     		tempCard = deck.remove(randomPick);
     		deck.add(randomPick,deck.get(x-1));
-    		deck.add(x,tempCard);
+    		deck.add(x,tempCard); 
     	}
     }
 
     public ArrayList<Card> getDeck(){
     	return deck;
+    }
+
+    public void add(Card card){
+        deck.add(card);
     }
 } 
