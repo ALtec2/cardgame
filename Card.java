@@ -43,7 +43,18 @@ public class Card{
 		}
 	}
 
-	public String toString(){
+	public String returnValue(){
 		return valueName + " of " + suitName;
+	}
+
+	public int getValue(){
+		return value;
+	}
+
+	public int getSuit(){
+		return suit;
+	}
+	public Boolean equals(Card card){
+		return value == card.getValue()&&suit == card.getSuit();
 	}
 }
