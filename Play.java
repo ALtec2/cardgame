@@ -1,6 +1,7 @@
 import java.util.*;
 public class Play{ 
 	private Deck deck;
+	private Deck drawDeck;
 	private ArrayList<Card> playerHand = new ArrayList<>();
 	private ArrayList<Card> selectedHand = new ArrayList<>();
 	private Scanner scanner = new Scanner(System.in); 
@@ -12,6 +13,7 @@ public class Play{
 	private int round = 1;
 	private int discard = 0;
 	private int gold = 0;
+	private Store store = new Store();
 
 	public Play(){
 		deck = new Deck();
@@ -21,10 +23,12 @@ public class Play{
 		int inputInt;
 		String inputString;
 		while(true){
+			drawDeck = deck;
 			while(score < quota && amountOfPlay != 0){
+				
 				drawToEight();
 				printHand();
-				System.out.println("\nPick to Discard(0)("+ amountOfDiscard+" left) or Play(1)("+ amountOfPlay+ " left)");
+				System.out.println("Pick to Discard(0)("+ amountOfDiscard+" left) or Play(1)("+ amountOfPlay+ " left)");
 				System.out.println("Score: "+ score+" Quota: "+ quota+ " Gold: "+ gold);
 				inputInt = scanner.nextInt();
 				if(inputInt == 0 && amountOfDiscard != 0){
@@ -57,6 +61,13 @@ public class Play{
 				gold += amountOfDiscard*3;
 				amountOfPlay = 5;
 				amountOfDiscard = 3;
+				drawDeck = deck;
+				playerHand.clear();
+				System.out.println("Store");
+				store.openStore();
+				for(Card card : store.getBoughtCard()){
+					deck.add(card);
+				}
 
 			}
 		}
@@ -64,7 +75,7 @@ public class Play{
 
 	public void drawToEight(){
 		while(playerHand.size() <  8){
-			 playerHand.add(deck.getDeck().remove(0));
+			 playerHand.add(drawDeck.getDeck().remove(0));
 		}
 	}
  
@@ -99,6 +110,8 @@ public class Play{
 	public void discard(){
 		selectedHand.clear();
 	}
+
+	
 
 
 
