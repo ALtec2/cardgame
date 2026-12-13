@@ -47,7 +47,7 @@ public class Score{
 		System.out.println("High Card");
 		return selectedHand.get(0).getValue()+5; 
 	}
-
+ 
 	public Boolean checkIfPairs(){
 		if (selectedHand.size() < 2) {
 			return false;
