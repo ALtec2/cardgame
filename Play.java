@@ -8,14 +8,14 @@ public class Play{
 	private Score scoreClass = new Score(); 
 	private int amountOfPlay = 5; 
 	private int amountOfDiscard = 3;
-	private int quota = 100;
+	private int quota = 999;
 	private int score = 0;
 	private int round = 1;
 	private int discard = 0;
 	private int coin = 0;
-	private int anteCount = 0;
+	private int anteCount = 0;  
 	private Store store = new Store();
-	private ArrayList<String>  bossName = new ArrayList<>();//List.of("The Hook", "The Club" ,"The Psychic","The Goad", "The Window", "The Manacle", "The Pillar", "The Head"));
+	private ArrayList<String>  bossName = new ArrayList<>(/*List.of("The Hook", "The Club" ,"The Psychic","The Goad", "The Window", "The Manacle", "The Pillar", "The Head")*/);
 	private int play = 0;
 	private int lost = 0; 
 	private int psychicDisable = 0;
@@ -24,6 +24,10 @@ public class Play{
 	private ArrayList<Card> hiddenCard = new ArrayList<>();
 	private int houseDisable = 0;
 	private int wheelDisable = 0;
+	private int[] x = new int[9];
+	private int fishEnable = 0;
+	private int flintEnable = 0;
+	private int serpentEnable = 0;
 	
 
 	public Play(){
@@ -35,6 +39,7 @@ public class Play{
 		String inputString;
 		while(true){
 			drawDeck = deck;
+			System.out.print("\n________________________________________________\n");
 			while((score < quota && amountOfPlay != 0)&&lost == 0){
 				gameStuff();
 			}
@@ -50,9 +55,13 @@ public class Play{
 			 		hiddenCard.add(playerHand.get(playerHand.size()-1));
 			 	}
 			 }
+			 if(fishEnable ==1){
+			 	hiddenCard.add(playerHand.get(playerHand.size()-1));
+			 }
 		}
+		fishEnable = 0;
 	}
- 
+
 	public void printHand() {
 	    int count = 0;
 	    for (Card card : playerHand) {
@@ -61,6 +70,7 @@ public class Play{
 	            for (Card cardHidden : hiddenCard) {
 	                if (card.equals(cardHidden)) {
 	                    hidden = 1;
+	                    //hiddenCard.remove(card);
 	                    break;
 	                }
 	            }
@@ -113,11 +123,12 @@ public class Play{
 	}
 
 	public void bossRound(){
-		bossName.add("The Arm");
+		bossName.add("The Tooth");
 		int random = 0;
 		int randomBoss = (int)((Math.random()*bossName.size()));
 		drawDeck = deck;
 
+		System.out.print("\n________________________________________________\n");
 		if(bossName.get(randomBoss).equals("The Hook")){
 			System.out.println("The Hook");
 			quota*=2;
@@ -273,19 +284,219 @@ public class Play{
 			houseDisable =0;
 			wheelDisable = 0;
 		}
-		/*else if(bossName.get(randomBoss).equals("The Arm")){
+		else if(bossName.get(randomBoss).equals("The Arm")){
 			System.out.println("The Arm");
 			quota*=2;
 			play = 0;
+			if(Score.straightFlushMult!=8){
+				Score.straightFlushChip-=40;
+				Score.straightFlushMult-=4;
+				x[0] =1;
+			}
+			else{
+				x[0] =0;
+			}
+			if(Score.fourOfAKindMult!=7){
+				Score.fourOfAKindChip-=30;
+				Score.fourOfAKindMult-=3;
+				x[1] =1;
+			}
+			else{
+				x[1] =0;
+			}
+			if(Score.fullHouseMult!=4){
+				Score.fullHouseChip-=25;
+				Score.fullHouseMult-=2;
+				x[2] =1;
+			}
+			else{
+				x[2] =0;
+			}
+			if(Score.flushMult!=4){
+				Score.flushChip-=15;
+				Score.flushMult-=2;
+				x[3] =1;
+			}
+			else{
+				x[3] =0;
+			}
+			if(Score.straightMult!=4){
+				Score.straightChip-=30;
+				Score.straightMult-=4;
+				x[4] =1;
+			}
+			else{
+				x[4] =0;
+			}
+			if(Score.threeOfAKindMult!= 3){
+				Score.threeOfAKindChip-=20;
+				Score.threeOfAKindMult-=2;
+				x[5] =1;
+			}
+			else{
+				x[5] =0;
+			}
+			if(Score.doublePairMult!=2){
+				Score.doublePairChip-=20;
+				Score.doublePairMult-=1;
+				x[6] =1;
+			}
+			else{
+				x[6] =0;
+			}
+			if(Score.highCardMult!=1){
+				Score.highCardChip-=10;
+				Score.highCardMult-=1;
+				x[7] =1;
+			}
+			else{
+				x[7] =0;
+			}
+			if(Score.pairCardMult!=2){
+				Score.pairCardChip-=15;
+				Score.pairCardMult-=1;
+				x[8] =1;
+			}
+			else{
+				x[8] =0;
+			}
 			while((score < quota && amountOfPlay != 0) && lost == 0){
 				gameStuff();
 			}
+			if(x[0] ==1){
+				Score.straightFlushChip+=40;
+				Score.straightFlushMult+=4;
+				
+			}
+			if(x[1] ==1){
+				Score.fourOfAKindChip+=30;
+				Score.fourOfAKindMult+=3;
+			}
+			if(x[2] ==1){
+				Score.fullHouseChip+=25;
+				Score.fullHouseMult+=2;
+			}
+			if(x[3] ==1){
+				Score.flushChip+=15;
+				Score.flushMult+=2;
+			}
+			if(x[4] ==1){
+				Score.straightChip+=30;
+				Score.straightMult+=4;
+			}
+			if(x[5] ==1){
+				Score.threeOfAKindChip+=20;
+				Score.threeOfAKindMult+=2;
+			}
+			if(x[6] ==1){
+				Score.doublePairChip+=20;
+				Score.doublePairMult+=1;
+			}
+			if(x[7] ==1){
+				Score.highCardChip+=10;
+				Score.highCardMult+=1;
+			}
+			if(x[8] ==1){
+				Score.pairCardChip+=15;
+				Score.pairCardMult+=1;
+			}
 			quota/=2;
 			endOfRound();
-		}*/
-
-		//"The Arm", "The Fish", "The Mouth", "The Needle", "The Flint"
-
+		}
+		else if(bossName.get(randomBoss).equals("The Fish")){
+			System.out.println("The Fish");
+			houseDisable = 1;
+			play = 0;
+			quota *= 2;
+			while((score < quota && amountOfPlay != 0) && lost == 0){
+				gameStuff();
+				if(play == 1){
+					fishEnable = 1;
+				}
+			}
+			houseDisable = 0;
+			quota /= 2;
+			endOfRound();
+		}
+		else if(bossName.get(randomBoss).equals("The Mouth")){
+			System.out.println("The Mouth");
+			scoreClass.x = 0;
+			scoreClass.mouthDisable = 1;
+			quota *= 2;
+			while((score < quota && amountOfPlay != 0) && lost == 0){
+				gameStuff();
+			}
+			quota /= 2;
+			endOfRound();
+		}
+		else if(bossName.get(randomBoss).equals("The Needle")){
+			System.out.println("The Needle");
+			amountOfPlay = 1;
+			while((score < quota && amountOfPlay != 0) && lost == 0){
+				gameStuff();
+			}
+			endOfRound();
+		}
+		else if(bossName.get(randomBoss).equals("The Flint")){
+			System.out.println("The Flint");
+			flintEnable = 1;
+			quota *= 2;
+			scoreClass.x = 0;
+			while((score < quota && amountOfPlay != 0) && lost == 0){
+				gameStuff();
+			}
+			flintEnable =0;
+			quota /= 2;
+			endOfRound();
+		}
+		else if(bossName.get(randomBoss).equals("The Eye")){
+			System.out.println("The Eye");
+			scoreClass.eyeDisable = 1;
+			quota *= 2;
+			for( int n = 0; n < scoreClass.x2.length; n++){
+				scoreClass.x2[n] = 0;
+			}
+			while((score < quota && amountOfPlay != 0) && lost == 0){
+				gameStuff();
+			}
+			scoreClass.eyeDisable = 0;
+			quota /= 2;
+			endOfRound();
+		}
+		else if(bossName.get(randomBoss).equals("The Tooth")){
+			System.out.println("The Tooth");
+			quota *= 2;		
+			while((score < quota && amountOfPlay != 0) && lost == 0){
+				gameStuff();
+				coin--;
+			}
+			quota /= 2;
+			endOfRound();
+		}
+		else if(bossName.get(randomBoss).equals("The Plant")){
+			System.out.println("The Plant");
+			scoreClass.plantDisable = 1;
+			quota *= 2;
+			while((score < quota && amountOfPlay != 0) && lost == 0){
+				gameStuff();
+			}
+			scoreClass.plantDisable = 0;
+			quota /= 2;
+			endOfRound();
+		}
+		else if(bossName.get(randomBoss).equals("The Serpent")){
+			System.out.println("The Serpent");
+			quota *= 2;
+			serpentEnable = 1;
+			while((score < quota && amountOfPlay != 0) && lost == 0){
+				gameStuff();
+			}
+			serpentEnable = 0;
+			quota /= 2;
+			endOfRound();
+		}
+		
+		
 	}
 
 	public void houseGameStuff(){
@@ -340,7 +551,12 @@ public class Play{
 			scanner.nextLine();
 			pickedHand(scanner.nextLine());
 			amountOfPlay--;
-			score += scoreClass.caluclateScore(selectedHand);
+			if(flintEnable == 1){
+				score += (scoreClass.caluclateScore(selectedHand)/2);
+			}
+			else{
+				score += scoreClass.caluclateScore(selectedHand);
+			}
 			selectedHand.clear();
 			play = 1;
 		}
@@ -371,7 +587,16 @@ public class Play{
 				if(anteCount == 2){
 					bossName.addAll(List.of("The House", "The Wall" ,"The Wheel","The Arm", "The Fish", "The Mouth", "The Needle", "The Flint"));
 				}
-				if(round%3 == 0 && round != 0){
+				if(anteCount == 3){
+					bossName.addAll(List.of("The Eye", "The Tooth"));
+				}
+				if(anteCount == 4){
+					bossName.addAll(List.of("The Plant"));
+				}
+				if(anteCount == 5){
+					bossName.addAll(List.of("The Serpent"));
+				}
+				if(round%3 == 0){
 					bossRound();
 					anteCount++;
 					cardThisAnte.clear();
