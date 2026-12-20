@@ -15,7 +15,7 @@ public class Play{
 	private int coin = 0;
 	private int anteCount = 0;  
 	private Store store = new Store();
-	private ArrayList<String>  bossName = new ArrayList<>(/*List.of("The Hook", "The Club" ,"The Psychic","The Goad", "The Window", "The Manacle", "The Pillar", "The Head")*/);
+	private ArrayList<String>  bossName = new ArrayList<>(List.of("The Hook", "The Club" ,"The Psychic","The Goad", "The Window", "The Manacle", "The Pillar", "The Head"));
 	private int play = 0;
 	private int lost = 0; 
 	private int psychicDisable = 0;
@@ -86,7 +86,7 @@ public class Play{
 	}
 
 	public void pickedHand(String input){
-		String number; 
+		String number;
 		ArrayList<Integer> n = new ArrayList<>();
 		while(input.indexOf(" ") != -1){ 
 			number = input.substring(0, input.indexOf(" "));
@@ -123,7 +123,7 @@ public class Play{
 	}
 
 	public void bossRound(){
-		bossName.add("The Tooth");
+		//bossName.add("The Tooth");
 		int random = 0;
 		int randomBoss = (int)((Math.random()*bossName.size()));
 		drawDeck = deck;
@@ -240,7 +240,6 @@ public class Play{
 
 			while((score < quota && amountOfPlay != 0) && lost == 0){
 				gameStuff();
-				
 			}
 			quota/=2;
 			scoreClass.clubDisable = 0;
@@ -580,7 +579,7 @@ public class Play{
 				drawDeck = deck;
 				playerHand.clear();
 				System.out.println("Store");
-				store.openStore(coin);
+				coin = store.openStore(coin);
 				for(Card card : store.getBoughtCard()){
 					deck.add(card);
 				}
