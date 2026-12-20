@@ -2,41 +2,103 @@ import java.util.*;
 
 public class Store {
 	private Scanner scanner = new Scanner(System.in);
-	private String[] itemName = {"Card Pack(3)", "Jumbo Card Pack(4)", "Planet Pack", "Empty"};
-	private int[] item = new int[5];
+	private String[] packsName = {"Card Pack(3)", "Jumbo Card Pack(4)", "Planet Pack(4)","Jumbo Planet Pack(6)", "Empty"};
+	private String[] jokerName = {"Joker", "Greedy Joker", "Lusty Joker","Wrathful Joker","Gluttonous Joker", "Empty"};
+	private int[] packs = new int[3];
+	private int[] joker = new int[3];
+
 	private ArrayList<Card> selectedCard = new ArrayList<>();
 	private int coin = 0;
 	private Score score = new Score();
+	private int rerollCost = 1;
+	private int count = 0;
 
 	public Store() {
+		;
 	}
 
-	public void openStore(int coin) { 
-		this.coin = coin;
-		selectedCard.clear();
-		System.out.println("Card Shop");
-		System.out.println("| Reroll: 6 | Leave Shop: 0 | Coin: " + this.coin+ " |");
-		int input = 1;
-		reroll();
-		while (input != 0) {
-			System.out.print("| " + itemName[item[0]] + " (1) | " + itemName[item[1]] + " (2) | " + itemName[item[2]] + " (3) | " + itemName[item[3]] + " (4) | " + itemName[item[4]] + " (5) |: ");
-			input = scanner.nextInt();
-			if (input == 6) {
+	public int openStore(int coin) {
+	rerollCost = 1;
+	this.coin = coin;
+	selectedCard.clear();
+	System.out.println("Card Shop");
+	System.out.println("| Reroll(" + rerollCost + "): 7 | Leave Shop: 0 | Coin: " + this.coin + " |");
+	int input = 1;
+	reroll();
+	while (input != 0) {
+		System.out.print("| " + jokerName[joker[0]] + " (1) | " + jokerName[joker[1]] + " (2) | " + jokerName[joker[2]] + " (3)|\n");
+		System.out.print("| " + packsName[packs[0]] + " (4) | " + packsName[packs[1]] + " (5) | " + packsName[packs[2]] + " (6)|: ");
+		input = scanner.nextInt();
+		if (input == 7) {
+			if (this.coin > rerollCost - 1) {
 				reroll();
-			} else if (input >= 1 && input <= 5) {
-				if ("Card Pack(3)".equals(itemName[item[input - 1]])) {
-					cardPack();
-					item[input - 1] = 3;
-				} else if ("Jumbo Card Pack(4)".equals(itemName[item[input - 1]])) {
-					jumboCardPack();
-					item[input - 1] = 3;
-				} else if ("Planet Pack".equals(itemName[item[input - 1]])) {
-					planetPack();
-					item[input - 1] = 3;
-				}
+				rerollCost++;
 			}
+		} 
+		else if (input >= 4 && input <= 6) {
+			buyPacks(input);
+		}
+		else if (input >= 1 && input <= 3) {
+			buyJoker(input);
 		}
 	}
+	return this.coin;
+}
+
+public void buyPacks(int input) {
+	int packSlot = input - 4;
+	if ("Card Pack(3)".equals(packsName[packs[packSlot]])) {
+		cardPack();
+		packs[packSlot] = 4;
+	} else if ("Jumbo Card Pack(4)".equals(packsName[packs[packSlot]])) {
+		jumboCardPack();
+		packs[packSlot] = 4;
+	} else if ("Planet Pack(4)".equals(packsName[packs[packSlot]])) {
+		planetPack();
+		packs[packSlot] = 4;
+	} else if ("Jumbo Planet Pack(6)".equals(packsName[packSlot])) {
+		jumboPlanetPack();
+		packs[packSlot] = 4;
+	}
+}
+public void buyJoker(int input) {
+	int jokerSlot = input - 1;
+	int jokerIndex = joker[jokerSlot];
+	int emptyIndex = jokerName.length - 1; // 5 ("Empty")
+
+	if (jokerIndex == emptyIndex) {
+		System.out.println("That joker slot is empty.");
+		return;
+	}
+	else if("Joker".equals(jokerName[joker[jokerSlot]])){
+		Score.jokerBench[count]=(jokerName[joker[jokerSlot]]);
+		joker[jokerSlot] = emptyIndex;
+	} 
+	else if("Greedy Joker".equals(jokerName[joker[jokerSlot]])){
+		Score.jokerBench[count]=(jokerName[joker[jokerSlot]]);
+		joker[jokerSlot] = emptyIndex;
+	} 
+	else if("Lusty Joker".equals(jokerName[joker[jokerSlot]])){
+		Score.jokerBench[count]=(jokerName[joker[jokerSlot]]);
+		joker[jokerSlot] = emptyIndex;
+	} 
+	else if("Wrathful Joker".equals(jokerName[joker[jokerSlot]])){
+		Score.jokerBench[count]=(jokerName[joker[jokerSlot]]);
+		joker[jokerSlot] = emptyIndex;
+	} 
+	else if("Gluttonous Joker".equals(jokerName[joker[jokerSlot]])){
+		Score.jokerBench[count]=(jokerName[joker[jokerSlot]]);
+		joker[jokerSlot] = emptyIndex;
+	} 
+
+	if(count >5){
+		count++;
+	}
+	
+}
+
+
+	
 
 	public void cardPack() {
 		if (coin >= 3) {
@@ -50,7 +112,8 @@ public class Store {
 			addCard(choices[input]);
 			System.out.println("-----------------------------------------------------------------");
 			coin -= 3;
-		} else {
+		} 
+		else {
 			System.out.println("You cannot afford this");
 		}
 	}
@@ -97,6 +160,83 @@ public class Store {
 			}
 
 			coin -= 4;
+		} else {
+			System.out.println("You cannot afford this");
+		}
+	}
+
+	public void jumboPlanetPack() {
+		String[] planetName = {"Pluto", "Mercury", "Uranus", "Venus", "Saturn", "Jupiter","Earth","Mars", "Neptune"};
+		String[] planetNameChoices = new String[5];
+		if (coin >= 6) {
+			for (int x = 0; x < planetNameChoices.length; x++) {
+				int z = (int) (Math.random() * planetName.length);
+				planetNameChoices[x] = planetName[z];
+				System.out.print("| " + planetNameChoices[x] + " (" + x + ") |");
+			}
+			System.out.print(": ");
+			int input = scanner.nextInt();
+			if ("Pluto".equals(planetNameChoices[input])) {
+				pluto();
+			}
+			else if ("Mercury".equals(planetNameChoices[input])) {
+				mercury();
+			}
+			else if ("Uranus".equals(planetNameChoices[input])) {
+				uranus();
+			}
+			else if ("Venus".equals(planetNameChoices[input])) {
+				venus();
+			}
+			else if ("Saturn".equals(planetNameChoices[input])) {
+				saturn();
+			}
+			else if ("Jupiter".equals(planetNameChoices[input])) {
+				jupiter();
+			}
+			else if ("Earth".equals(planetNameChoices[input])) {
+				earth();
+			}
+
+			else if ("Mars".equals(planetNameChoices[input])) {
+				mars();
+			}
+
+			else if ("Neptune".equals(planetNameChoices[input])) {
+				mars();
+			}
+			input = scanner.nextInt();
+			if ("Pluto".equals(planetNameChoices[input])) {
+				pluto();
+			}
+			else if ("Mercury".equals(planetNameChoices[input])) {
+				mercury();
+			}
+			else if ("Uranus".equals(planetNameChoices[input])) {
+				uranus();
+			}
+			else if ("Venus".equals(planetNameChoices[input])) {
+				venus();
+			}
+			else if ("Saturn".equals(planetNameChoices[input])) {
+				saturn();
+			}
+			else if ("Jupiter".equals(planetNameChoices[input])) {
+				jupiter();
+			}
+			else if ("Earth".equals(planetNameChoices[input])) {
+				earth();
+			}
+
+			else if ("Mars".equals(planetNameChoices[input])) {
+				mars();
+			}
+
+			else if ("Neptune".equals(planetNameChoices[input])) {
+				mars();
+			}
+
+			coin -= 6;
 		} else {
 			System.out.println("You cannot afford this");
 		}
@@ -165,8 +305,12 @@ public class Store {
 	}
 
 	public void reroll() {
-		for (int x = 0; x < item.length; x++) {
-			item[x] = (int) (Math.random() * 3);
+		for (int x = 0; x < packs.length; x++) {
+			packs[x] = (int) (Math.random() * 3);
 		}
+		for (int x = 0; x < joker.length; x++) {
+			joker[x] = (int) (Math.random() * 3);
+		}
+		coin --;
 	}
 }
