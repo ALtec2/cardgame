@@ -18,8 +18,12 @@ public class Score{
 	public int plantDisable = 0;
 	public int x = 0;
 	public int[] x2 = new int[9];
+	public int maxJokerCount = 5;
+	private boolean fourFinger = false;
+	private int count = 1;
+	private int repeat = 0;
 
-	public static String[] jokerBench = new String[5];
+	public static ArrayList<String> jokerBench = new ArrayList<>();
 
 	public static int highCardChip = 5;
 	public static int highCardMult = 1;
@@ -28,7 +32,7 @@ public class Score{
 	public static int pairCardMult = 2;
 
 	public static int doublePairChip = 20;
-	public static int doublePairMult = 2; 
+	public static int doublePairMult = 2;
 
 	public static int threeOfAKindChip = 30;
 	public static int threeOfAKindMult = 3; 
@@ -51,16 +55,27 @@ public class Score{
 	private int mult = 0;
 	private int chip = 0;
 
+	private boolean pairThisRound = false;
+	private boolean threeOfAKindThisRound = false;
+	private boolean twoPairThisRound = false;
+	private boolean straighThisRound = false;
+	private boolean flushThisRound = false;
+
 	public Score(){
 		;
 	}	
 
 	public int caluclateScore(ArrayList<Card> selectedHand){
+		pairThisRound = false;
+		threeOfAKindThisRound = false;
+		twoPairThisRound = false;
+		straighThisRound = false;
+		flushThisRound = false;
 		int count = 0;
 		this.selectedHand = selectedHand;
-		int mult = 0;
-	 	int chip = 0;
-		scoredCard.clear(); 
+		this. mult = 0;
+	 	this. chip = 0;
+		scoredCard.clear();
 		selectedHand.sort(Comparator.comparingInt(Card::getValue).reversed());
 		if (clubDisable == 1) {
 		    selectedHand.removeIf(c -> c.getSuit() == 2);
@@ -96,8 +111,8 @@ public class Score{
 				chip+= (scoredCard.get(0).getValue()+scoredCard.get(1).getValue()+scoredCard.get(2).getValue()+scoredCard.get(3).getValue()+scoredCard.get(4).getValue()+fourOfAKindChip);
 				mult += fourOfAKindMult;
 			}
-			else if(checkIfConsecutive()){
-				if(checkIfFlush()&& x2[1] == 0){
+			else if(checkIfConsecutive()||(checkIfConsecutive2() && fourFinger)){
+				if(((checkIfFlush2() &&fourFinger) ||checkIfFlush())&& x2[1] == 0){
 					x2[1] = 1;
 					System.out.println("Straight Flush");
 					chip += (scoredCard.get(0).getValue()+scoredCard.get(1).getValue()+scoredCard.get(2).getValue()+scoredCard.get(3).getValue()+scoredCard.get(4).getValue()+straightFlushChip);
@@ -108,14 +123,16 @@ public class Score{
 					System.out.println("Straight");
 					chip += (scoredCard.get(0).getValue()+scoredCard.get(1).getValue()+scoredCard.get(2).getValue()+scoredCard.get(3).getValue()+scoredCard.get(4).getValue()+straightChip);
 					mult += straightMult;
+					straighThisRound = true;
 				}
 			}
-			else if(checkIfFlush()&& x2[3] == 0){
+			else if(((checkIfFlush2() &&fourFinger) ||checkIfFlush())&& x2[3] == 0){
 					if(x2[3] == 0){
 						x2[3] = 1;
 						System.out.println("Flush");
 						chip += (scoredCard.get(0).getValue()+scoredCard.get(1).getValue()+scoredCard.get(2).getValue()+scoredCard.get(3).getValue()+scoredCard.get(4).getValue()+flushChip);
 						mult += flushMult;
+						flushThisRound = true;
 					}
 				}
 			else if(checkIfThreeOfAKind()&& x2[4] == 0){
@@ -130,6 +147,7 @@ public class Score{
 					System.out.println("Three of a kind");
 					chip+=(scoredCard.get(0).getValue()+scoredCard.get(1).getValue()+scoredCard.get(2).getValue()+threeOfAKindChip);
 					mult += threeOfAKindMult;
+					threeOfAKindThisRound = true;
 				}
 			}
 			else if(checkIfPairs()){
@@ -138,12 +156,14 @@ public class Score{
 					System.out.println("Double Pair");
 					chip+= (scoredCard.get(0).getValue()+scoredCard.get(1).getValue()+scoredCard.get(2).getValue()+scoredCard.get(3).getValue()+doublePairChip);
 					mult += doublePairMult;
+					twoPairThisRound = true;
 				}
 				if (checkIfPairs() && x2[7] == 0) {
 				    x2[7] = 1;
 				    System.out.println("Pair");
 				    chip+= (scoredCard.get(0).getValue() + scoredCard.get(1).getValue() + pairCardChip);
 				    mult += pairCardMult;
+				    pairThisRound = true;
 				}
 			}
 			if (x2[8] == 0) {
@@ -165,8 +185,8 @@ public class Score{
 				chip+= (scoredCard.get(0).getValue()+scoredCard.get(1).getValue()+scoredCard.get(2).getValue()+scoredCard.get(3).getValue()+scoredCard.get(4).getValue()+fourOfAKindChip);
 				mult += fourOfAKindMult;
 			}
-			else if(checkIfConsecutive()){
-				if(checkIfFlush()){
+			else if(checkIfConsecutive()||(checkIfConsecutive2() && fourFinger)){
+				if(((checkIfFlush2() &&fourFinger) ||checkIfFlush())){
 					x = 2;
 					System.out.println("Straight Flush");
 					chip+= (scoredCard.get(0).getValue()+scoredCard.get(1).getValue()+scoredCard.get(2).getValue()+scoredCard.get(3).getValue()+scoredCard.get(4).getValue()+straightFlushChip);
@@ -176,12 +196,14 @@ public class Score{
 				System.out.println("Straight");
 				chip+= (scoredCard.get(0).getValue()+scoredCard.get(1).getValue()+scoredCard.get(2).getValue()+scoredCard.get(3).getValue()+scoredCard.get(4).getValue()+straightChip);
 				mult+= straightMult;
+				straighThisRound = true;
 			}
-			else if(checkIfFlush()){
+			else if(((checkIfFlush2() &&fourFinger) ||checkIfFlush())){
 					x = 4;
 					System.out.println("Flush");
 					chip+= (scoredCard.get(0).getValue()+scoredCard.get(1).getValue()+scoredCard.get(2).getValue()+scoredCard.get(3).getValue()+scoredCard.get(4).getValue()+flushChip);
 					mult+= flushMult;
+					flushThisRound = true;
 				}
 			else if(checkIfThreeOfAKind()){
 				if(checkIfPairs()){
@@ -194,6 +216,7 @@ public class Score{
 				System.out.println("Three of a kind");
 				chip+=(scoredCard.get(0).getValue()+scoredCard.get(1).getValue()+scoredCard.get(2).getValue()+threeOfAKindChip);
 				mult += threeOfAKindMult;
+				threeOfAKindThisRound = true;
 
 			}
 			else if(checkIfPairs()){
@@ -202,17 +225,20 @@ public class Score{
 					System.out.println("Double Pair");
 					chip+= (scoredCard.get(0).getValue()+scoredCard.get(1).getValue()+scoredCard.get(2).getValue()+scoredCard.get(3).getValue()+doublePairChip);
 					mult+= doublePairMult;
+					twoPairThisRound = true;
 				}
 				x = 8;
 				System.out.println("Pair");
 				chip+= (scoredCard.get(0).getValue()+scoredCard.get(1).getValue()+pairCardChip);
 				mult+= pairCardMult;
+				pairThisRound = true;
 			}
 			x = 9;
 			System.out.println("High Card");
 			chip+= (selectedHand.get(0).getValue()+highCardChip);
 			mult+= highCardMult;
 		}
+
 		else{
 			if(checkIfFourOfAKind()){
 				if(x==1){
@@ -220,8 +246,8 @@ public class Score{
 					mult+= fourOfAKindMult;
 				}
 			}
-			else if(checkIfConsecutive()){
-				if(checkIfFlush()){
+			else if(checkIfConsecutive()||(checkIfConsecutive2() && fourFinger)){
+				if(((checkIfFlush2() &&fourFinger) ||checkIfFlush())){
 					if(x==2){
 						System.out.println("Straight Flush");
 						chip+= (scoredCard.get(0).getValue()+scoredCard.get(1).getValue()+scoredCard.get(2).getValue()+scoredCard.get(3).getValue()+scoredCard.get(4).getValue()+straightFlushChip);
@@ -232,13 +258,15 @@ public class Score{
 					System.out.println("Straight");
 					chip+= (scoredCard.get(0).getValue()+scoredCard.get(1).getValue()+scoredCard.get(2).getValue()+scoredCard.get(3).getValue()+scoredCard.get(4).getValue()+straightChip);
 					mult+= straightMult;
+					straighThisRound = true;
 				}
 			}
-			else if(checkIfFlush()){
+			else if(((checkIfFlush2() &&fourFinger) ||checkIfFlush())){
 					if(x == 4){
 						System.out.println("Flush");
 						chip+= (scoredCard.get(0).getValue()+scoredCard.get(1).getValue()+scoredCard.get(2).getValue()+scoredCard.get(3).getValue()+scoredCard.get(4).getValue()+flushChip);
 						mult += flushMult;
+						flushThisRound = true;
 					}
 				}
 			else if(checkIfThreeOfAKind()){
@@ -253,6 +281,7 @@ public class Score{
 					System.out.println("Three of a kind");
 					chip+=(scoredCard.get(0).getValue()+scoredCard.get(1).getValue()+scoredCard.get(2).getValue()+threeOfAKindChip);
 					mult+=threeOfAKindMult;
+					threeOfAKindThisRound = true;
 				}
 			}
 			else if(checkIfPairs()){ 
@@ -261,12 +290,14 @@ public class Score{
 						System.out.println("Double Pair");
 						chip+= (scoredCard.get(0).getValue()+scoredCard.get(1).getValue()+scoredCard.get(2).getValue()+scoredCard.get(3).getValue()+doublePairChip);
 						mult += doublePairMult;
+						twoPairThisRound = true;
 					}
 				}
 				if(x == 8){
 					System.out.println("Pair");
 					chip+= (scoredCard.get(0).getValue()+scoredCard.get(1).getValue()+pairCardChip);
 					mult += pairCardMult;
+					pairThisRound = true;
 				}
 			}
 			else if(x == 9){
@@ -275,6 +306,7 @@ public class Score{
 				mult += highCardMult;
 			}
 		}
+
 		return calcScore();
 	}
 
@@ -320,6 +352,106 @@ public class Score{
 					}
 				} 
 			}
+			if(s .equals("Jolly Joker")){
+				if(pairThisRound){
+					mult += 8;
+				}
+			}
+			if(s .equals("Zany Joker")){
+				if(threeOfAKindThisRound){
+					mult += 12;
+				}
+			}
+			if(s .equals("Mad Joker")){
+				if(twoPairThisRound){
+					mult += 10;
+				}
+			}
+			if(s .equals("Crazy Joker")){
+				if(straighThisRound){
+					mult += 12;
+				}
+			}
+			if(s .equals("Droll Joker")){
+				if(flushThisRound){
+					mult += 10;
+				}
+			}
+			if(s .equals("Sly Joker")){
+				if(pairThisRound){
+					chip += 50;
+				}
+			}
+			if(s .equals("Wily Joker")){
+				if(threeOfAKindThisRound){
+					chip += 100;
+				}
+			}
+			if(s .equals("Clever Joker")){
+				if(twoPairThisRound){
+					chip += 80;
+				}
+			}
+			if(s .equals("Devious Joker")){
+				if(straighThisRound){
+					chip += 100;
+				}
+			}
+			if(s .equals("Crafty Joker")){
+				if(flushThisRound){
+					chip += 80;
+				}
+			}
+			if(s .equals("Half Joker")){
+				if(selectedHand.size()<3){
+					mult += 20;
+				}
+			}
+			if(s .equals("Joker Stencil")){
+				mult*=maxJokerCount - jokerBench.size();
+			}
+			if(s .equals("Four Finger")){
+				fourFinger = true;
+			}
+			if(s .equals("Banner")){
+				chip += (30*Play.amountOfDiscard);
+			}
+			if(s .equals("Mystic Summit")){
+				if(Play.amountOfDiscard == 0){
+					mult += 15;
+				}
+			}
+			if(s .equals("Loyalty Card")){
+				if(count == 6){
+					mult*=4;
+					count = 0;
+				}
+				else{
+					count++;
+				}
+			}
+			if(s .equals("Misprint")){
+				mult +=(int) (Math.random()*23);
+			}
+			if(s .equals("Dusk")){
+				if(Play.amountOfPlay == 1){
+					repeat ++;
+					for(Card card : scoredCard){
+						chip+=card.getValue();
+					}
+				}
+			}
+			if(s .equals("Raised Fist")){
+				mult += scoredCard.get(0).getValue();
+			}
+			if(s .equals("Fibonacci")){
+				for(Card card : selectedHand){
+					if(card.getValue() == 1&&card.getValue() == 2&&card.getValue() == 3&&card.getValue() == 5&&card.getValue() == 8){
+						mult+= 9;
+					}
+				}
+			}
+
 		}
 	}
 
@@ -441,6 +573,29 @@ public class Score{
 		return true; 
 	}
 
+	public Boolean checkIfConsecutive2(){
+		int fail = 0;
+		ArrayList<Card> hand = new ArrayList<>(selectedHand);
+		if (selectedHand.size() < 4 ){
+			return false;
+		}
+		for(int x = 0; x < hand.size() - 1; x++ ){
+			if(hand.get(x).getValue() != hand.get(x+1).getValue()+ 1){
+				hand.remove(x);
+				fail++;
+			}
+		}
+		if(fail < 2){
+			return false;
+		}
+		scoredCard.add(new Card(0,0));
+		scoredCard.add(hand.remove(3));
+		scoredCard.add(hand.remove(2));
+		scoredCard.add(hand.remove(1));
+		scoredCard.add(hand.remove(0));
+		return true; 
+	}
+
 	public Boolean checkIfFlush(){
 		if (selectedHand.size() < 5) {
 			return false;
@@ -455,6 +610,29 @@ public class Score{
 		scoredCard.add(selectedHand.remove(2));
 		scoredCard.add(selectedHand.remove(1));
 		scoredCard.add(selectedHand.remove(0));
+		return true;
+	}
+
+	public Boolean checkIfFlush2(){
+		int fail = 0;
+		ArrayList<Card> hand = new ArrayList<>(selectedHand);
+		if (hand.size() < 4) {
+			return false;
+		}
+		for(int x = 0; x < hand.size() - 1; x++ ){
+			if(hand.get(x).getSuit() != hand.get(x+1).getSuit() ){
+				hand.remove(x);
+				fail++;
+			}
+		}
+		if(fail < 2){
+			return false;
+		}
+		scoredCard.add(new Card(0,0));
+		scoredCard.add(hand.remove(3));
+		scoredCard.add(hand.remove(2));
+		scoredCard.add(hand.remove(1));
+		scoredCard.add(hand.remove(0));
 		return true;
 	}
 
