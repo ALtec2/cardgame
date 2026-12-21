@@ -1,6 +1,6 @@
 # cardgame
 <img width="1280" height="800" alt="Screen Shot 2026-12-13 at 6 11 14 PM" src="https://github.com/user-attachments/assets/e578e465-400d-40dc-b9cf-5b5f1176ac70" />
-
+##I ACCIDENTLY DELETED THE WEEK 7 CODE IDK WHAT TO DO:( I guess use week 8 :(
 ## Why I made it
 - I was bored and I wanted something easy to do
 - I also had alot to do that I didn't finish
