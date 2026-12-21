@@ -6,9 +6,9 @@ public class Play{
 	private ArrayList<Card> selectedHand = new ArrayList<>();
 	private Scanner scanner = new Scanner(System.in); 
 	private Score scoreClass = new Score(); 
-	private int amountOfPlay = 5; 
-	private int amountOfDiscard = 3;
-	private int quota = 999;
+	public static int amountOfPlay = 5; 
+	public static int amountOfDiscard = 3;
+	private int quota = 100;
 	private int score = 0;
 	private int round = 1;
 	private int discard = 0;
